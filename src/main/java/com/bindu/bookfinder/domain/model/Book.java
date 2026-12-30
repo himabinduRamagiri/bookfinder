@@ -8,5 +8,10 @@ public class Book {
         this.title=title;
         this.author=author;
     }
+
+    public Book(String title){
+        this.title=title;
+        this.author="Unknown";
+    }
 }
 

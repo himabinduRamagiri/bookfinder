@@ -10,6 +10,7 @@ public class BookController {
     @GetMapping("/books")
     public Book getBook(){
         return new Book("Wings of Fire", "APJ Abdul Kalam");
+        //return new Book("Wings of Fire");
     }
 
 }
