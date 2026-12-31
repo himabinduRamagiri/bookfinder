@@ -50,4 +50,28 @@ public class BookController {
         }
         return null;
     }
+
+    @DeleteMapping("/books/delete-by-title/{title}")
+    public Book deleteBook(@PathVariable String title){
+        Book found = null;
+        for(Book book: books){
+            if(book.title.equals(title)){
+                found = book;
+            }
+        }
+        books.remove(found);
+        return found;
+    }
+
+    @DeleteMapping("/books/delete-by-author/{author}")
+    public Book deleteBookByAuthorName(@PathVariable String author){
+        Book found = null;
+        for(Book book: books){
+            if(book.author.equals(author)){
+                found = book;
+            }
+        }
+        books.remove(found);
+        return found;
+    }
 }
