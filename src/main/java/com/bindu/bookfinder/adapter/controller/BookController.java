@@ -38,4 +38,16 @@ public class BookController {
         books.add(book);
         return book;
     }
+
+    @PutMapping("/books/{title}")
+    public Book updateBook(@PathVariable String title, @RequestBody Book updatedbook){
+        for(Book book: books){
+            if(book.title.equals(title)){
+                book.title=updatedbook.title;
+                book.author=updatedbook.author;
+                return book;
+            }
+        }
+        return null;
+    }
 }
